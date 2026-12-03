@@ -9,9 +9,7 @@ use App\Http\Controllers\TugasController;
 use Illuminate\Support\Facades\Route;
 
 // ===== Halaman umum =====
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn () => redirect()->route('login'));
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
