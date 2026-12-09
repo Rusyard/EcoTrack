@@ -30,10 +30,10 @@ trait DataSidebarDinas
      * Data chip di topbar halaman dinas (tanggal).
      * Masih data contoh seperti tampilan awal.
      */
-    protected function dataTopbarDinas(): array
+        protected function dataTopbarDinas(): array
     {
         return [
-            'tanggal' => 'Senin, 01 Juni 2026',
+            'tanggal' => now('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y'),
         ];
     }
 }
