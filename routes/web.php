@@ -1,17 +1,15 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\JadwalPengangkutanController;
 use App\Http\Controllers\DinasController;
+use App\Http\Controllers\JadwalPengangkutanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PetugasController;
 use App\Http\Controllers\TugasController;
 use Illuminate\Support\Facades\Route;
 
 // ===== Halaman umum =====
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn () => redirect()->route('login'));
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
@@ -107,5 +105,12 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/keloladata-petugas-dinas', [PetugasController::class, 'store'])
             ->name('keloladata.petugas.store');
+
+        // Edit & hapus petugas, dibuka dari modal "Detail" di tabel Data Petugas.
+        Route::put('/keloladata-petugas-dinas/{petugas}', [PetugasController::class, 'update'])
+            ->name('keloladata.petugas.update');
+
+        Route::delete('/keloladata-petugas-dinas/{petugas}', [PetugasController::class, 'destroy'])
+            ->name('keloladata.petugas.destroy');
     });
 });

@@ -40,10 +40,6 @@
         <div class="stat-value green">{{ $selesai }}</div>
         <div class="stat-title">Selesai</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value gray">{{ $dibatalkan }}</div>
-        <div class="stat-title">Dibatalkan</div>
-      </div>
     </div>
 
     <!-- FILTER -->
@@ -58,7 +54,6 @@
           <option value="terjadwal">Terjadwal</option>
           <option value="berjalan">Sedang Berjalan</option>
           <option value="selesai">Selesai</option>
-          <option value="batal">Dibatalkan</option>
         </select>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
       </div>
@@ -83,7 +78,6 @@
                 'terjadwal'  => ['kelas' => 'terjadwal', 'filter' => 'terjadwal', 'label' => 'Terjadwal'],
                 'berjalan'   => ['kelas' => 'berjalan',  'filter' => 'berjalan',  'label' => 'Sedang Berjalan'],
                 'selesai'    => ['kelas' => 'selesai',   'filter' => 'selesai',   'label' => 'Selesai'],
-                'dibatalkan' => ['kelas' => 'batal',     'filter' => 'batal',     'label' => 'Dibatalkan'],
             ];
           @endphp
           @forelse ($jadwal as $j)
@@ -113,30 +107,4 @@
         </tbody>
       </table>
     </div>
-
-  </main>
-
-</div>
-
-<script>
-  const searchInput = document.getElementById('searchInput');
-  const statusFilter = document.getElementById('statusFilter');
-  const rows = document.querySelectorAll('#scheduleTableBody tr[data-status]');
-
-  function applyFilters() {
-    const query = searchInput.value.trim().toLowerCase();
-    const status = statusFilter.value;
-
-    rows.forEach(row => {
-      const matchesSearch = row.dataset.search.includes(query);
-      const matchesStatus = status === 'semua' || row.dataset.status === status;
-      row.style.display = (matchesSearch && matchesStatus) ? '' : 'none';
-    });
-  }
-
-  searchInput.addEventListener('input', applyFilters);
-  statusFilter.addEventListener('change', applyFilters);
-</script>
-
-</body>
-</html>
+@endsection
