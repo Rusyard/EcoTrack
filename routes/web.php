@@ -3,7 +3,6 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DinasController;
 use App\Http\Controllers\JadwalPengangkutanController;
-use App\Http\Controllers\DinasController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PetugasController;
 use App\Http\Controllers\TugasController;
