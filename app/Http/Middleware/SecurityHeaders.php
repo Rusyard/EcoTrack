@@ -19,8 +19,9 @@ class SecurityHeaders
 
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');           // Temuan 2
         $response->headers->set('X-Content-Type-Options', 'nosniff');       // Temuan 7
-        $response->headers->set('Content-Security-Policy-Report-Only',      // Temuan 3 (tahap uji)
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'self'");
+        $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        $response->headers->set('Content-Security-Policy',
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; frame-ancestors 'self'");
         $response->headers->remove('X-Powered-By');                         // Temuan 6
 
     return $response;
