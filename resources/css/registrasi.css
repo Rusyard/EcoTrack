@@ -20,8 +20,8 @@
     position: relative;
     flex: 0 0 50%;
     background-image:
-      linear-gradient(160deg, rgba(6, 60, 48, 0.75), rgba(6, 90, 70, 0.55)),
-      url("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80");
+    linear-gradient(160deg, rgba(6, 60, 48, 0.75), rgba(6, 90, 70, 0.55)),
+    url("/images/bg-registrasi.jpg");
     background-size: cover;
     background-position: center;
     color: #ffffff;
